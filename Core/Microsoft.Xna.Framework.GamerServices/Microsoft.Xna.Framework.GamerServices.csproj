@@ -2,15 +2,17 @@
 
 
   <PropertyGroup Condition=" '$(OS)' != 'Windows_NT' ">
-	<TargetFrameworks>net5.0;net6.0-android</TargetFrameworks>
+	<TargetFrameworks>net5.0$(AndroidTfm)</TargetFrameworks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(OS)' == 'Windows_NT' ">
-	<TargetFrameworks>net5.0-windows10.0.17763.0;net6.0-android</TargetFrameworks>
+	<TargetFrameworks>net5.0-windows10.0.17763.0$(AndroidTfm)</TargetFrameworks>
   </PropertyGroup>
 	
   <PropertyGroup>
 	<EFVersion Condition="'$(TargetFramework)' == 'net5.0-windows10.0.17763.0'">5.0.17</EFVersion>
-	<EFVersion Condition="'$(TargetFramework)' != 'net5.0-windows10.0.17763.0'">6.0.8</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' == 'net6.0-android'">6.0.8</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' == 'net5.0'">5.0.17</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' != 'net5.0-windows10.0.17763.0' and '$(TargetFramework)' != 'net6.0-android' and '$(TargetFramework)' != 'net5.0'">6.0.8</EFVersion>
     <Nullable>enable</Nullable>
     <Version>4.0.0</Version>
   </PropertyGroup>

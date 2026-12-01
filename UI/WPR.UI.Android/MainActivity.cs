@@ -194,9 +194,7 @@ namespace WPR.UI.Android
         {
             return base.CustomizeAppBuilder(builder)
                 .LogToTrace()
-                .UseReactiveUI()
-                .WithIcons(container => container
-                    .Register<FontAwesomeIconProvider>());
+                .UseReactiveUI();
         }
     }
 }

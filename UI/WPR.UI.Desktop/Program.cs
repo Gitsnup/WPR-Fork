@@ -5,10 +5,8 @@ using Projektanker.Icons.Avalonia.FontAwesome;
 using System;
 using System.IO;
 
-using WPR.WindowsCompability;
-using System.Linq;
-
 using WPR.Common;
+using WPR.WindowsCompability;
 
 namespace WPR.UI.Desktop
 {
@@ -18,26 +16,43 @@ namespace WPR.UI.Desktop
         // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
         // yet and stuff might break.
         [STAThread]
-        public static void Main(string[] args)
+        public static int Main(string[] args)
         {
-            Configuration.Current = new Configuration(Path.Combine(Environment.GetFolderPath(
-                Environment.SpecialFolder.LocalApplicationData), "WPR"));
+            CrashReporter.Install();
 
-            Filesystem.CopyFilesRecursively(Path.Combine(Directory.GetCurrentDirectory(), "Database\\TrueAchievements"),
-                Configuration.Current.DataPath("Database\\TrueAchievements"));
-
-            if (!File.Exists(Configuration.Current.DataPath("Database\\achievements.db")))
+            try
             {
-                File.Copy("Database\\achievements.db", Configuration.Current.DataPath("Database\\achievements.db"));
+                Configuration.Current = new Configuration(Path.Combine(Environment.GetFolderPath(
+                    Environment.SpecialFolder.LocalApplicationData), "WPR"));
+
+                Filesystem.CopyFilesRecursively(Path.Combine(Directory.GetCurrentDirectory(), "Database", "TrueAchievements"),
+                    Configuration.Current.DataPath(Path.Combine("Database", "TrueAchievements")));
+
+                if (!File.Exists(Configuration.Current.DataPath(Path.Combine("Database", "achievements.db"))))
+                {
+                    File.Copy(Path.Combine("Database", "achievements.db"),
+                        Configuration.Current.DataPath(Path.Combine("Database", "achievements.db")));
+                }
+
+                if (!File.Exists(Configuration.Current.DataPath(Path.Combine("Database", "applications.db"))))
+                {
+                    File.Copy(Path.Combine("Database", "applications.db"),
+                        Configuration.Current.DataPath(Path.Combine("Database", "applications.db")));
+                }
+
+                IconProvider.Current
+                    .Register<FontAwesomeIconProvider>();
+
+                NativeUI.Initialize();
+                BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            }
+            catch (Exception exception)
+            {
+                CrashReporter.HandleFatalStartup(exception);
+                return 1;
             }
 
-            if (!File.Exists(Configuration.Current.DataPath("Database\\applications.db")))
-            {
-                File.Copy("Database\\applications.db", Configuration.Current.DataPath("Database\\applications.db"));
-            }
-
-            NativeUI.Initialize();
-            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            return 0;
         }
 
         // Avalonia configuration, don't remove; also used by visual designer.
@@ -45,8 +60,6 @@ namespace WPR.UI.Desktop
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
                 .LogToTrace()
-                .UseReactiveUI()
-                .WithIcons(container => container
-                    .Register<FontAwesomeIconProvider>());
+                .UseReactiveUI();
     }
 }

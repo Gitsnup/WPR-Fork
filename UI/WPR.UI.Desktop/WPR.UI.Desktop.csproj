@@ -7,7 +7,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <Nullable>enable</Nullable>
-	<AvaloniaVersion>11.0.999-cibuild0023504-beta</AvaloniaVersion>
+	<AvaloniaVersion>11.2.8</AvaloniaVersion>
     <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
     <TrimMode>copyused</TrimMode>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
@@ -32,10 +32,7 @@
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)\UI\WPR.UI\WPR.UI.csproj" />
   </ItemGroup>
-  <Target Name="Copy pre-made database" AfterTargets="Build">
-	<ItemGroup>
-	  <_CopyItems Include="$(SolutionDir)Database\**\*.*" />
-	</ItemGroup>
-	<Copy SourceFiles="@(_CopyItems)" DestinationFolder="$(OutputPath)\Database\%(RecursiveDir)" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" />
-  </Target>
+  <ItemGroup>
+    <None Include="$(SolutionDir)Database/**/*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Database/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

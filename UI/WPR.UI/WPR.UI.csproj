@@ -1,14 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup Condition=" '$(OS)' != 'Windows_NT' ">
-	<TargetFrameworks>net5.0;net6.0-android</TargetFrameworks>
+	<TargetFrameworks>net5.0$(AndroidTfm)</TargetFrameworks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(OS)' == 'Windows_NT' ">
-	<TargetFrameworks>net5.0-windows10.0.17763.0;net6.0-android</TargetFrameworks>
+	<TargetFrameworks>net5.0-windows10.0.17763.0$(AndroidTfm)</TargetFrameworks>
   </PropertyGroup>
   <PropertyGroup>
-	<AvaloniaVersion>11.0.999-cibuild0023504-beta</AvaloniaVersion>
+	<AvaloniaVersion>11.2.8</AvaloniaVersion>
 	<EFVersion Condition="'$(TargetFramework)' == 'net5.0-windows10.0.17763.0'">5.0.17</EFVersion>
-	<EFVersion Condition="'$(TargetFramework)' != 'net5.0-windows10.0.17763.0'">6.0.8</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' == 'net6.0-android'">6.0.8</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' == 'net5.0'">5.0.17</EFVersion>
+	<EFVersion Condition="'$(TargetFramework)' != 'net5.0-windows10.0.17763.0' and '$(TargetFramework)' != 'net6.0-android' and '$(TargetFramework)' != 'net5.0'">6.0.8</EFVersion>
 	<SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net6.0-android'">21</SupportedOSPlatformVersion>
 	<OutputType>Library</OutputType>
 	<Nullable>enable</Nullable>
@@ -53,9 +55,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)\ThirdParty\DesktopNotifications\DesktopNotifications\DesktopNotifications.csproj" />
-    <ProjectReference Include="$(SolutionDir)\ThirdParty\Icons.Avalonia\src\Projektanker.Icons.Avalonia.FontAwesome\Projektanker.Icons.Avalonia.FontAwesome.csproj" />
-    <ProjectReference Include="$(SolutionDir)\ThirdParty\Icons.Avalonia\src\Projektanker.Icons.Avalonia.MaterialDesign\Projektanker.Icons.Avalonia.MaterialDesign.csproj" />
-    <ProjectReference Include="$(SolutionDir)\ThirdParty\Icons.Avalonia\src\Projektanker.Icons.Avalonia\Projektanker.Icons.Avalonia.csproj" />
+    <PackageReference Include="Projektanker.Icons.Avalonia" Version="9.6.2" />
+    <PackageReference Include="Projektanker.Icons.Avalonia.FontAwesome" Version="9.6.2" />
     <ProjectReference Include="$(SolutionDir)\Core\WPR\WPR.csproj" />
   </ItemGroup>
   <ItemGroup>

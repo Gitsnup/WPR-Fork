@@ -13,7 +13,7 @@
 				<RowDefinition />
 			</Grid.RowDefinitions>
 			<TextBox Grid.Row="0" Name="searchBarTextBox" Text="{Binding SearchText}" Margin="10,10,10,0" Watermark="{x:Static p:Resources.SearchForAppSearchBar}" Background="Transparent"/>
-			<ListBox Grid.Row="1" Name="appListBox" Margin="10 10" VerticalAlignment="Stretch" Items="{Binding Applications}" SelectedItem="{Binding ChoosenApp}" Background="Transparent" ScrollViewer.VerticalScrollBarVisibility="Visible">
+			<ListBox Grid.Row="1" Name="appListBox" Margin="10 10" VerticalAlignment="Stretch" ItemsSource="{Binding Applications}" SelectedItem="{Binding ChoosenApp}" Background="Transparent" ScrollViewer.VerticalScrollBarVisibility="Visible">
 				<ListBox.ItemsPanel>
 					<ItemsPanelTemplate>
 						<WrapPanel />

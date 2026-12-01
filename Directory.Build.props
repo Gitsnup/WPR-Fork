@@ -1,0 +1,10 @@
+<Project>
+  <!-- Android target is opt-in: set WprEnableAndroid=true when building the Android app.
+       Desktop builds (default) skip net6.0-android so no Android SDK/workload is required. -->
+  <PropertyGroup>
+    <AndroidTfm Condition="'$(WprEnableAndroid)' != 'true'"></AndroidTfm>
+    <AndroidTfm Condition="'$(WprEnableAndroid)' == 'true'">;net6.0-android</AndroidTfm>
+    <!-- Allow restoring/building windows-targeting projects (net5.0-windows10.0.17763.0) on Linux CI. -->
+    <EnableWindowsTargeting Condition="'$(OS)' != 'Windows_NT'">true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

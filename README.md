@@ -50,3 +50,28 @@ WPR is a WP7-8 XNA app runner.
 - It's for fun. If you are nostaglia mostly about achievements earning like me, you can try it out. There are some old games that is not released on Android or iOS, or some games that seems superior than Android or iOS version (I prefer Skulls of the Shogun on WP actually).
 - However, resolution scaling is not yet implemented (game renders either in 480x800 or so...), but it's fun!
 
+
+## Building (desktop)
+
+- Requires the .NET 6 SDK (the projects target net5.0, which SDK 6 can build).
+- Desktop builds are the default; the Android (`net6.0-android`) targets are opt-in:
+
+```
+dotnet build UI/WPR.UI.Desktop/WPR.UI.Desktop.csproj -c Release -p:SolutionDir=<repo-root>/
+dotnet publish UI/WPR.UI.Desktop/WPR.UI.Desktop.csproj -c Release -p:SolutionDir=<repo-root>/ \
+    -f net5.0 -r linux-x64 --self-contained false -o dist
+```
+
+- On Windows the desktop project automatically targets `net5.0-windows10.0.17763.0`.
+- To build the Android app instead, pass `-p:WprEnableAndroid=true` (requires the `android`
+  workload and an Android SDK). `Directory.Build.props` wires this up.
+- GitHub Actions builds and publishes win-x64 / linux-x64 / osx-x64 artifacts on every push
+  and PR (`.github/workflows/desktop.yml`), and attaches release zips for `v*` tags.
+
+## Crash reports
+
+The desktop app installs a global crash handler (`WPR.Common.CrashReporter`). Any unhandled
+exception (startup failure, UI thread, background thread, or unobserved task) is written to a
+timestamped report under `CrashLogs/` inside the WPR data folder
+(`~/.local/share/WPR` on Linux, `%LOCALAPPDATA%/WPR` on Windows). UI-thread crashes also show
+a dialog before the app exits.
