@@ -7,7 +7,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <Nullable>enable</Nullable>
-	<AvaloniaVersion>11.2.8</AvaloniaVersion>
     <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
     <TrimMode>copyused</TrimMode>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>

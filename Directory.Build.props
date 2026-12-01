@@ -4,7 +4,14 @@
   <PropertyGroup>
     <AndroidTfm Condition="'$(WprEnableAndroid)' != 'true'"></AndroidTfm>
     <AndroidTfm Condition="'$(WprEnableAndroid)' == 'true'">;net6.0-android</AndroidTfm>
+    <!-- Android uses Avalonia 11.0.10 ecosystem (last Avalonia.Android with net6.0-android support). -->
+    <IconVersion Condition="'$(IconVersion)' == ''">9.6.2</IconVersion>
+    <IconVersion Condition="'$(WprEnableAndroid)' == 'true'">9.3.0</IconVersion>
     <!-- Allow restoring/building windows-targeting projects (net5.0-windows10.0.17763.0) on Linux CI. -->
+    <!-- Avalonia.Android only supports net6.0-android up to 11.0.10; newer pins net8.
+         Desktop keeps the latest 11.x, the Android graph must stay on 11.0.10. -->
+    <AvaloniaVersion Condition="'$(WprEnableAndroid)' != 'true'">11.2.8</AvaloniaVersion>
+    <AvaloniaVersion Condition="'$(WprEnableAndroid)' == 'true'">11.0.10</AvaloniaVersion>
     <EnableWindowsTargeting Condition="'$(OS)' != 'Windows_NT'">true</EnableWindowsTargeting>
   </PropertyGroup>
 </Project>

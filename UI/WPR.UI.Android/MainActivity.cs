@@ -53,7 +53,7 @@ namespace WPR.UI.Android
     }
 
     [Activity(Label = "WPR.Android", Theme = "@style/MyTheme.NoActionBar", Icon = "@drawable/icon", LaunchMode = LaunchMode.SingleInstance, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize)]
-    public class MainActivity : AvaloniaActivity<App>
+    public class MainActivity : AvaloniaMainActivity<App>
     {
         private ActivityResultLauncher ActivitySpawner;
         private static List<string> CopyAssemblyList = new List<string>

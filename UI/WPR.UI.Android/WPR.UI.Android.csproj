@@ -2,7 +2,6 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net6.0-android</TargetFramework>
-    <AvaloniaVersion>11.2.8</AvaloniaVersion>
     <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <ApplicationId>com.8212369.WPR</ApplicationId>
@@ -49,8 +48,8 @@
 	<PackageReference Include="SQLitePCLRaw.provider.dynamic_cdecl" Version="2.0.6" />
 	<PackageReference Include="System.ServiceModel.Http" Version="4.10.0" />
 	<PackageReference Include="System.ServiceModel.Primitives" Version="4.10.0" />
-    <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.5.0" />
-    <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel" Version="2.5.1" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.6.1.5" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel" Version="2.6.2.2" />
   </ItemGroup>
   
   <ItemGroup>

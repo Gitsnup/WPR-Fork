@@ -6,7 +6,6 @@
 	<TargetFrameworks>net5.0-windows10.0.17763.0$(AndroidTfm)</TargetFrameworks>
   </PropertyGroup>
   <PropertyGroup>
-	<AvaloniaVersion>11.2.8</AvaloniaVersion>
 	<EFVersion Condition="'$(TargetFramework)' == 'net5.0-windows10.0.17763.0'">5.0.17</EFVersion>
 	<EFVersion Condition="'$(TargetFramework)' == 'net6.0-android'">6.0.8</EFVersion>
 	<EFVersion Condition="'$(TargetFramework)' == 'net5.0'">5.0.17</EFVersion>
@@ -55,8 +54,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)\ThirdParty\DesktopNotifications\DesktopNotifications\DesktopNotifications.csproj" />
-    <PackageReference Include="Projektanker.Icons.Avalonia" Version="9.6.2" />
-    <PackageReference Include="Projektanker.Icons.Avalonia.FontAwesome" Version="9.6.2" />
+    <PackageReference Include="Projektanker.Icons.Avalonia" Version="$(IconVersion)" />
+    <PackageReference Include="Projektanker.Icons.Avalonia.FontAwesome" Version="$(IconVersion)" />
     <ProjectReference Include="$(SolutionDir)\Core\WPR\WPR.csproj" />
   </ItemGroup>
   <ItemGroup>
