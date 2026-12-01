@@ -40,8 +40,6 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 6.0.x
-          cache: true
-          cache-dependency-path: '**/packages.lock.json'
 
       - name: Build (Windows)
         if: runner.os == 'Windows'
