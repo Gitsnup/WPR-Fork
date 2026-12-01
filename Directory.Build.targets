@@ -1,0 +1,10 @@
+<Project>
+  <!-- Third-party projects (FNA, DesktopNotifications) list net6.0-android unconditionally.
+       When the Android app is not being built, strip that TFM so desktop builds never
+       require the Android workload. Evaluated after each csproj body, so it wins. -->
+  <Target Name="StripAndroidTfmWhenDisabled" BeforeTargets="_CheckForInvalidConfigurationAndPlatform">
+    <PropertyGroup Condition="'$(WprEnableAndroid)' != 'true'">
+      <TargetFrameworks>$([System.String]::Copy('$(TargetFrameworks)').Replace(';net6.0-android', '').Replace('net6.0-android;', ''))</TargetFrameworks>
+    </PropertyGroup>
+  </Target>
+</Project>
